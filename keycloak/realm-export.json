@@ -1,0 +1,103 @@
+{
+  "realm": "ebank",
+  "enabled": true,
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": false,
+  "roles": {
+    "realm": [
+      { "name": "CLIENT", "description": "Client EBank : depose et consulte ses propres demandes de credit" },
+      { "name": "ADVISOR", "description": "Conseiller EBank : consulte, traite les demandes et accede au tableau de bord" }
+    ]
+  },
+  "users": [
+    {
+      "username": "houda",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Houda",
+      "lastName": "Client",
+      "email": "houda@gmail.com",
+      "attributes": { "customerId": ["1"] },
+      "credentials": [ { "type": "password", "value": "ebank123", "temporary": false } ],
+      "realmRoles": ["CLIENT"]
+    },
+    {
+      "username": "ikhlass",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Ikhlas",
+      "lastName": "Client",
+      "email": "ikhlass@gmail.com",
+      "attributes": { "customerId": ["2"] },
+      "credentials": [ { "type": "password", "value": "ebank123", "temporary": false } ],
+      "realmRoles": ["CLIENT"]
+    },
+    {
+      "username": "conseiller",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Mohamed",
+      "lastName": "Conseiller",
+      "email": "conseiller@ebank.ma",
+      "attributes": { "customerId": ["0"] },
+      "credentials": [ { "type": "password", "value": "ebank123", "temporary": false } ],
+      "realmRoles": ["ADVISOR"]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "ebank-angular",
+      "name": "EBank Angular Frontend",
+      "enabled": true,
+      "publicClient": true,
+      "protocol": "openid-connect",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "implicitFlowEnabled": false,
+      "serviceAccountsEnabled": false,
+      "fullScopeAllowed": true,
+      "rootUrl": "http://localhost:4200",
+      "baseUrl": "http://localhost:4200",
+      "redirectUris": ["http://localhost:4200/*"],
+      "webOrigins": ["http://localhost:4200", "+"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:4200/*"
+      },
+      "protocolMappers": [
+        {
+          "name": "realm roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "consentRequired": false,
+          "config": {
+            "multivalued": "true",
+            "claim.name": "realm_access.roles",
+            "jsonType.label": "String",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        },
+        {
+          "name": "customerId",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.attribute": "customerId",
+            "claim.name": "customerId",
+            "jsonType.label": "String",
+            "multivalued": "false",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ]
+}

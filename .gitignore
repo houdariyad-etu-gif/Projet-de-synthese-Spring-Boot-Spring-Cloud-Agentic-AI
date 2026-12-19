@@ -47,3 +47,7 @@ angular-front/dist/
 # Système
 .DS_Store
 Thumbs.db
+.env
+/data/
+*/*/data/
+/logs/
