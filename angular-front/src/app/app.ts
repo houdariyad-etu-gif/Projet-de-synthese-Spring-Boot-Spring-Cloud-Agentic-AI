@@ -1,5 +1,6 @@
-import { Component, signal } from '@angular/core';
-import {RouterLink, RouterLinkActive, RouterOutlet} from '@angular/router';
+import { Component, inject, signal } from '@angular/core';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { KeycloakService } from './auth/keycloak.service';
 
 @Component({
   selector: 'app-root',
@@ -9,4 +10,5 @@ import {RouterLink, RouterLinkActive, RouterOutlet} from '@angular/router';
 })
 export class App {
   protected readonly title = signal('angular-front');
+  protected readonly keycloak = inject(KeycloakService);
 }
