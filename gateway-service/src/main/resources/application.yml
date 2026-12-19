@@ -33,3 +33,15 @@ spring:
                 - Path=/EBANK-BOT/**
               filters:
                 - StripPrefix=1
+            - id: r4
+              uri: http://localhost:8060
+              predicates:
+                - Path=/credits/**
+            - id: r5
+              uri: http://localhost:8061
+              predicates:
+                - Path=/notifications/**
+            - id: r6
+              uri: http://localhost:8062
+              predicates:
+                - Path=/audit/**
