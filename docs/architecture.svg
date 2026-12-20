@@ -1,115 +1,249 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="820" viewBox="0 0 1320 820" font-family="Segoe UI, Arial, sans-serif">
-  <rect width="1320" height="820" fill="#f8fafc"/>
-  <text x="660" y="38" text-anchor="middle" font-size="24" font-weight="bold" fill="#0f172a">EBank - Architecture microservices, Kafka, Keycloak et MCP</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1400" viewBox="0 0 1700 1400" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="ap" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0,0 L11,4.5 L0,9 z" fill="#7c3aed"/></marker>
+    <marker id="ag" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0,0 L11,4.5 L0,9 z" fill="#16a34a"/></marker>
+    <marker id="ak" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0,0 L11,4.5 L0,9 z" fill="#111827"/></marker>
+    <marker id="aj" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0,0 L11,4.5 L0,9 z" fill="#d97706"/></marker>
+    <marker id="as" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0,0 L11,4.5 L0,9 z" fill="#475569"/></marker>
+    <marker id="at" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0,0 L11,4.5 L0,9 z" fill="#0d9488"/></marker>
+  </defs>
+  <rect width="1700" height="1400" fill="#f8fafc"/>
 
-  <!-- Clients -->
-  <rect x="40" y="80" width="240" height="90" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
-  <text x="160" y="112" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e3a8a">Angular (4200)</text>
-  <text x="160" y="134" text-anchor="middle" font-size="12" fill="#1e3a8a">Login Keycloak (OIDC/PKCE)</text>
-  <text x="160" y="152" text-anchor="middle" font-size="12" fill="#1e3a8a">Client : credit + notifications</text>
+  <text x="850" y="40" text-anchor="middle" font-size="26" font-weight="bold" fill="#0f172a">EBank — Architecture microservices, Kafka, Keycloak, Eureka et MCP</text>
+  <text x="850" y="64" text-anchor="middle" font-size="14.5" fill="#475569">Spring Boot 4 · Spring Cloud Gateway · Spring AI MCP · Apache Kafka KRaft · Keycloak OIDC · Resilience4j · Angular 21 — vue logique complète</text>
 
-  <rect x="40" y="210" width="240" height="90" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
-  <text x="160" y="242" text-anchor="middle" font-size="16" font-weight="bold" fill="#14532d">Telegram Bot (8058)</text>
-  <text x="160" y="264" text-anchor="middle" font-size="12" fill="#14532d">Flux deterministe /link, /credit</text>
-  <text x="160" y="282" text-anchor="middle" font-size="12" fill="#14532d">Confirmation explicite OUI</text>
+  <!-- ===================== COLONNE A : ACTEURS / IDENTITE ===================== -->
+  <!-- Angular -->
+  <rect x="50" y="110" width="330" height="160" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="215" y="144" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e3a8a">Angular 21 — Frontend (4200)</text>
+  <text x="215" y="168" text-anchor="middle" font-size="12" fill="#1e3a8a">Connexion Keycloak via OIDC PKCE S256</text>
+  <text x="215" y="186" text-anchor="middle" font-size="12" fill="#1e3a8a">Espace client + espace conseiller</text>
+  <text x="215" y="204" text-anchor="middle" font-size="12" fill="#1e3a8a">Interface chatbot (streaming SSE)</text>
+  <text x="215" y="222" text-anchor="middle" font-size="12" fill="#1e3a8a">JWT en Bearer sur chaque requete</text>
+
+  <!-- Utilisateurs Telegram / Discord -->
+  <rect x="50" y="310" width="330" height="150" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+  <text x="215" y="344" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#075985">Utilisateurs Telegram / Discord</text>
+  <text x="215" y="368" text-anchor="middle" font-size="12" fill="#075985">Telegram Bot API (long polling)</text>
+  <text x="215" y="386" text-anchor="middle" font-size="12" fill="#075985">Discord (bot)</text>
+  <text x="215" y="404" text-anchor="middle" font-size="12" fill="#075985">Commandes : /link CODE, /credit, /annuler</text>
+  <text x="215" y="422" text-anchor="middle" font-size="12" fill="#075985">Aucune demande sans confirmation OUI</text>
 
   <!-- Keycloak -->
-  <rect x="40" y="360" width="240" height="110" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-  <text x="160" y="390" text-anchor="middle" font-size="16" font-weight="bold" fill="#78350f">Keycloak (8081)</text>
-  <text x="160" y="412" text-anchor="middle" font-size="12" fill="#78350f">Realm : ebank</text>
-  <text x="160" y="430" text-anchor="middle" font-size="12" fill="#78350f">Roles CLIENT / ADVISOR, claim customerId</text>
-  <text x="160" y="448" text-anchor="middle" font-size="12" fill="#78350f">JWT valide par credit, notification, audit</text>
+  <rect x="50" y="520" width="330" height="180" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="215" y="556" text-anchor="middle" font-size="16" font-weight="bold" fill="#78350f">Keycloak 26 — Docker (8081)</text>
+  <text x="215" y="580" text-anchor="middle" font-size="12" fill="#78350f">Realm ebank · client public ebank-angular</text>
+  <text x="215" y="598" text-anchor="middle" font-size="12" fill="#78350f">Roles CLIENT / ADVISOR · claim customerId</text>
+  <text x="215" y="616" text-anchor="middle" font-size="12" fill="#78350f">Signe les JWT (RS256)</text>
+  <text x="215" y="634" text-anchor="middle" font-size="11" fill="#78350f">JWKS : /realms/ebank/protocol/openid-connect/certs</text>
+  <text x="215" y="652" text-anchor="middle" font-size="12" fill="#78350f">Comptes demo : houda, ikhlass, conseiller</text>
+  <text x="215" y="670" text-anchor="middle" font-size="12" fill="#78350f">RBAC cote serveur (roles du JWT)</text>
 
+  <!-- ===================== COLONNE B : EDGE / IA ===================== -->
   <!-- Gateway -->
-  <rect x="340" y="120" width="210" height="120" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
-  <text x="445" y="155" text-anchor="middle" font-size="17" font-weight="bold" fill="#4c1d95">Gateway (9999)</text>
-  <text x="445" y="177" text-anchor="middle" font-size="12" fill="#4c1d95">Spring Cloud Gateway</text>
-  <text x="445" y="195" text-anchor="middle" font-size="12" fill="#4c1d95">Routage /credits /notifications /audit</text>
-  <text x="445" y="211" text-anchor="middle" font-size="12" fill="#4c1d95">/customers /accounts /EBANK-BOT</text>
-  <text x="445" y="228" text-anchor="middle" font-size="12" fill="#4c1d95">CORS</text>
+  <rect x="460" y="110" width="350" height="250" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <rect x="472" y="120" width="78" height="16" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="511" y="131.5" text-anchor="middle" font-size="9.5" fill="#475569">Eureka 8761</text>
+  <text x="635" y="152" text-anchor="middle" font-size="17" font-weight="bold" fill="#4c1d95">gateway-service (9999)</text>
+  <text x="635" y="174" text-anchor="middle" font-size="12" fill="#4c1d95">Spring Cloud Gateway (WebFlux)</text>
+  <text x="635" y="190" text-anchor="middle" font-size="12" fill="#4c1d95">CORS ouvert · ne verifie pas le JWT</text>
+  <text x="635" y="206" text-anchor="middle" font-size="12" font-weight="bold" fill="#4c1d95">Routes (prefixe → service)</text>
+  <text x="635" y="222" text-anchor="middle" font-size="11.5" fill="#4c1d95">/customers/** → 8056 (customer-service)</text>
+  <text x="635" y="237" text-anchor="middle" font-size="11.5" fill="#4c1d95">/accounts/** → 8059 (ebank-service)</text>
+  <text x="635" y="252" text-anchor="middle" font-size="11.5" fill="#4c1d95">/credits/** → 8060 (credit-service)</text>
+  <text x="635" y="267" text-anchor="middle" font-size="11.5" fill="#4c1d95">/notifications/** → 8061</text>
+  <text x="635" y="282" text-anchor="middle" font-size="11.5" fill="#4c1d95">/audit/** → 8062 (audit-service)</text>
+  <text x="635" y="297" text-anchor="middle" font-size="11.5" fill="#4c1d95">/EBANK-BOT/** → 8058 (StripPrefix=1)</text>
+  <text x="635" y="316" text-anchor="middle" font-size="11.5" fill="#4c1d95">Cibles : URL directes localhost (pas lb://)</text>
 
-  <!-- Credit service -->
-  <rect x="640" y="70" width="270" height="140" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
-  <text x="775" y="100" text-anchor="middle" font-size="16" font-weight="bold" fill="#7f1d1d">credit-service (8060)</text>
-  <text x="775" y="122" text-anchor="middle" font-size="12" fill="#7f1d1d">REST /credits + serveur MCP /mcp</text>
-  <text x="775" y="140" text-anchor="middle" font-size="12" fill="#7f1d1d">OAuth2 resource server (JWT)</text>
-  <text x="775" y="158" text-anchor="middle" font-size="12" fill="#7f1d1d">H2 fichier ./data/credit-db</text>
-  <text x="775" y="180" text-anchor="middle" font-size="12" fill="#7f1d1d">Publie evenements apres sauvegarde</text>
+  <!-- Bot -->
+  <rect x="460" y="420" width="350" height="290" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <rect x="472" y="430" width="78" height="16" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="511" y="441.5" text-anchor="middle" font-size="9.5" fill="#475569">Eureka 8761</text>
+  <text x="635" y="464" text-anchor="middle" font-size="17" font-weight="bold" fill="#14532d">ebank-bot (8058)</text>
+  <text x="635" y="486" text-anchor="middle" font-size="12" fill="#14532d">Agent IA Spring AI — ChatClient</text>
+  <text x="635" y="504" text-anchor="middle" font-size="12" fill="#14532d">REST : /chat, /chatStream (SSE)</text>
+  <text x="635" y="522" text-anchor="middle" font-size="12" fill="#14532d">Clients MCP (streamable HTTP) :</text>
+  <text x="635" y="539" text-anchor="middle" font-size="11.5" fill="#14532d">customer-service :8056/mcp</text>
+  <text x="635" y="556" text-anchor="middle" font-size="11.5" fill="#14532d">ebank-service :8059/mcp</text>
+  <text x="635" y="573" text-anchor="middle" font-size="11.5" fill="#14532d">credit-service :8060/mcp</text>
+  <text x="635" y="594" text-anchor="middle" font-size="12" fill="#14532d">Flux credit Telegram deterministe :</text>
+  <text x="635" y="611" text-anchor="middle" font-size="11.5" fill="#14532d">/link CODE, /credit, confirmation OUI</text>
+  <text x="635" y="631" text-anchor="middle" font-size="11.5" fill="#14532d">Outils credit (linkTelegramAccount,</text>
+  <text x="635" y="647" text-anchor="middle" font-size="11.5" fill="#14532d">submitCreditRequest) reserves au bot,</text>
+  <text x="635" y="663" text-anchor="middle" font-size="11.5" fill="#14532d">jamais exposes au LLM</text>
+
+  <!-- LLM -->
+  <rect x="460" y="750" width="350" height="110" rx="12" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+  <text x="635" y="786" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#134e4a">LLM — Spring AI ChatClient</text>
+  <text x="635" y="808" text-anchor="middle" font-size="12" fill="#134e4a">Ollama local — llama3.2 (11434)</text>
+  <text x="635" y="828" text-anchor="middle" font-size="12" fill="#134e4a">ou Groq / OpenAI (cloud)</text>
+
+  <!-- ===================== COLONNE C ===================== -->
+  <!-- customer-service -->
+  <rect x="900" y="110" width="340" height="160" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <rect x="912" y="120" width="78" height="16" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="951" y="131.5" text-anchor="middle" font-size="9.5" fill="#475569">Eureka 8761</text>
+  <text x="1070" y="152" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e293b">customer-service (8056)</text>
+  <text x="1070" y="174" text-anchor="middle" font-size="12" fill="#1e293b">REST : GET/POST /customers</text>
+  <text x="1070" y="194" text-anchor="middle" font-size="12" fill="#1e293b">Serveur MCP : /mcp</text>
+  <text x="1070" y="214" text-anchor="middle" font-size="12" fill="#1e293b">H2 en memoire (customer-db)</text>
+  <text x="1070" y="234" text-anchor="middle" font-size="12" fill="#1e293b">Sans validation JWT</text>
+
+  <!-- credit-service -->
+  <rect x="900" y="400" width="340" height="230" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <rect x="912" y="410" width="78" height="16" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="951" y="421.5" text-anchor="middle" font-size="9.5" fill="#475569">Eureka 8761</text>
+  <text x="1070" y="446" text-anchor="middle" font-size="16.5" font-weight="bold" fill="#7f1d1d">credit-service (8060)</text>
+  <text x="1070" y="468" text-anchor="middle" font-size="12" fill="#7f1d1d">REST /credits + serveur MCP /mcp</text>
+  <text x="1070" y="486" text-anchor="middle" font-size="12" fill="#7f1d1d">OAuth2 resource server (JWT Keycloak)</text>
+  <text x="1070" y="506" text-anchor="middle" font-size="11.5" fill="#7f1d1d">CLIENT : POST /credits · GET /credits/my</text>
+  <text x="1070" y="522" text-anchor="middle" font-size="11" fill="#7f1d1d">CLIENT : POST /credits/telegram/link-code</text>
+  <text x="1070" y="538" text-anchor="middle" font-size="11" fill="#7f1d1d">ADVISOR : GET /credits · /credits/dashboard</text>
+  <text x="1070" y="554" text-anchor="middle" font-size="11" fill="#7f1d1d">ADVISOR : POST /credits/{ref}/decision</text>
+  <text x="1070" y="576" text-anchor="middle" font-size="12" fill="#7f1d1d">H2 fichier ./data/credit-db</text>
+  <text x="1070" y="594" text-anchor="middle" font-size="11.5" fill="#7f1d1d">Producteur Kafka apres sauvegarde (acks=all)</text>
 
   <!-- Kafka -->
-  <rect x="640" y="290" width="270" height="100" rx="10" fill="#111827"/>
-  <text x="775" y="322" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">Apache Kafka (9092)</text>
-  <text x="775" y="344" text-anchor="middle" font-size="12" fill="#e5e7eb">Topic : credit-request-events</text>
-  <text x="775" y="362" text-anchor="middle" font-size="12" fill="#e5e7eb">Cle = reference, eventId unique</text>
+  <rect x="900" y="730" width="340" height="180" rx="12" fill="#111827"/>
+  <text x="1070" y="766" text-anchor="middle" font-size="16.5" font-weight="bold" fill="#ffffff">Apache Kafka 3.9.1 — Docker (9092)</text>
+  <text x="1070" y="788" text-anchor="middle" font-size="12" fill="#e5e7eb">Mode KRaft (image apache/kafka:3.9.1)</text>
+  <text x="1070" y="806" text-anchor="middle" font-size="12" fill="#e5e7eb">Topic : credit-request-events</text>
+  <text x="1070" y="824" text-anchor="middle" font-size="12" fill="#e5e7eb">3 partitions · cle = reference</text>
+  <text x="1070" y="842" text-anchor="middle" font-size="12" fill="#e5e7eb">eventId UUID unique par evenement</text>
+  <text x="1070" y="860" text-anchor="middle" font-size="12" fill="#e5e7eb">CREDIT_REQUEST_CREATED</text>
+  <text x="1070" y="878" text-anchor="middle" font-size="12" fill="#e5e7eb">CREDIT_REQUEST_DECIDED</text>
 
-  <!-- Notification -->
-  <rect x="990" y="290" width="240" height="100" rx="10" fill="#cffafe" stroke="#0891b2" stroke-width="2"/>
-  <text x="1110" y="318" text-anchor="middle" font-size="16" font-weight="bold" fill="#164e63">notification-service (8061)</text>
-  <text x="1110" y="338" text-anchor="middle" font-size="12" fill="#164e63">Consomme les decisions</text>
-  <text x="1110" y="354" text-anchor="middle" font-size="12" fill="#164e63">Idempotent (eventId), H2 dedie</text>
-  <text x="1110" y="370" text-anchor="middle" font-size="12" fill="#164e63">OAuth2 resource server (JWT)</text>
+  <!-- ===================== COLONNE D ===================== -->
+  <!-- ebank-service -->
+  <rect x="1300" y="110" width="340" height="160" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <rect x="1312" y="120" width="78" height="16" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="1351" y="131.5" text-anchor="middle" font-size="9.5" fill="#475569">Eureka 8761</text>
+  <text x="1470" y="150" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e293b">ebank-service (8059)</text>
+  <text x="1470" y="168" text-anchor="middle" font-size="11.5" fill="#1e293b">REST : GET/POST /accounts</text>
+  <text x="1470" y="184" text-anchor="middle" font-size="11.5" fill="#1e293b">Serveur MCP : /mcp</text>
+  <text x="1470" y="200" text-anchor="middle" font-size="11.5" fill="#1e293b">H2 en memoire (accounts-db)</text>
+  <text x="1470" y="216" text-anchor="middle" font-size="11.5" fill="#1e293b">Sans validation JWT</text>
+  <text x="1470" y="232" text-anchor="middle" font-size="11.5" fill="#1e293b">→ customer-service : OpenFeign</text>
+  <text x="1470" y="247" text-anchor="middle" font-size="11.5" fill="#1e293b">+ Resilience4j (fallback)</text>
 
-  <!-- Audit -->
-  <rect x="990" y="450" width="240" height="100" rx="10" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
-  <text x="1110" y="478" text-anchor="middle" font-size="16" font-weight="bold" fill="#831843">audit-service (8062)</text>
-  <text x="1110" y="498" text-anchor="middle" font-size="12" fill="#831843">Consommateur Kafka independant</text>
-  <text x="1110" y="514" text-anchor="middle" font-size="12" fill="#831843">Historique par reference (ADVISOR)</text>
-  <text x="1110" y="530" text-anchor="middle" font-size="12" fill="#831843">OAuth2 resource server (JWT)</text>
+  <!-- notification-service -->
+  <rect x="1300" y="450" width="340" height="190" rx="12" fill="#cffafe" stroke="#0891b2" stroke-width="2"/>
+  <rect x="1312" y="460" width="78" height="16" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="1351" y="471.5" text-anchor="middle" font-size="9.5" fill="#475569">Eureka 8761</text>
+  <text x="1470" y="494" text-anchor="middle" font-size="16.5" font-weight="bold" fill="#164e63">notification-service (8061)</text>
+  <text x="1470" y="516" text-anchor="middle" font-size="12" fill="#164e63">Groupe Kafka : notification-service</text>
+  <text x="1470" y="534" text-anchor="middle" font-size="12" fill="#164e63">Idempotent (eventId deja vu ignore)</text>
+  <text x="1470" y="552" text-anchor="middle" font-size="12" fill="#164e63">REST : GET /notifications/my (CLIENT)</text>
+  <text x="1470" y="570" text-anchor="middle" font-size="12" fill="#164e63">OAuth2 resource server (JWT Keycloak)</text>
+  <text x="1470" y="590" text-anchor="middle" font-size="12" fill="#164e63">H2 fichier ./data/notification-db</text>
+  <text x="1470" y="608" text-anchor="middle" font-size="12" fill="#164e63">Pas d'appel direct vers audit-service</text>
 
-  <!-- Existing services -->
-  <rect x="640" y="450" width="270" height="80" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
-  <text x="775" y="480" text-anchor="middle" font-size="15" font-weight="bold" fill="#334155">ebank-service (8059) / customer-service (8056)</text>
-  <text x="775" y="500" text-anchor="middle" font-size="12" fill="#334155">Comptes, clients, serveurs MCP existants</text>
+  <!-- audit-service -->
+  <rect x="1300" y="720" width="340" height="190" rx="12" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
+  <rect x="1312" y="730" width="78" height="16" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="1351" y="741.5" text-anchor="middle" font-size="9.5" fill="#475569">Eureka 8761</text>
+  <text x="1470" y="764" text-anchor="middle" font-size="16.5" font-weight="bold" fill="#831843">audit-service (8062)</text>
+  <text x="1470" y="786" text-anchor="middle" font-size="12" fill="#831843">Groupe Kafka : audit-service (independant)</text>
+  <text x="1470" y="804" text-anchor="middle" font-size="12" fill="#831843">Idempotent (eventId deja vu ignore)</text>
+  <text x="1470" y="822" text-anchor="middle" font-size="12" fill="#831843">REST : GET /audit, /audit/{reference}</text>
+  <text x="1470" y="840" text-anchor="middle" font-size="12" fill="#831843">Reserve au role ADVISOR</text>
+  <text x="1470" y="858" text-anchor="middle" font-size="12" fill="#831843">OAuth2 resource server (JWT Keycloak)</text>
+  <text x="1470" y="878" text-anchor="middle" font-size="12" fill="#831843">H2 fichier ./data/audit-db</text>
 
-  <rect x="340" y="470" width="210" height="80" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
-  <text x="445" y="494" text-anchor="middle" font-size="15" font-weight="bold" fill="#334155">discovery-service (8761)</text>
-  <text x="445" y="512" text-anchor="middle" font-size="12" fill="#334155">Eureka</text>
-  <text x="445" y="528" text-anchor="middle" font-size="12" fill="#334155">Tous les services s'y enregistrent</text>
+  <!-- ===================== FLECHES (casing blanc puis trace colore) ===================== -->
+  <!-- 1. Angular -> Gateway -->
+  <path d="M380,180 L460,180" fill="none" stroke="#f8fafc" stroke-width="6"/>
+  <path d="M380,180 L460,180" fill="none" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#ap)"/>
+  <!-- 2. Angular -> Keycloak (OIDC) -->
+  <path d="M50,195 L22,195 L22,630 L50,630" fill="none" stroke="#f8fafc" stroke-width="6"/>
+  <path d="M50,195 L22,195 L22,630 L50,630" fill="none" stroke="#d97706" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#aj)"/>
+  <!-- 3. Utilisateurs -> Bot -->
+  <path d="M380,440 L460,440" fill="none" stroke="#f8fafc" stroke-width="6"/>
+  <path d="M380,440 L460,440" fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#as)"/>
+  <!-- 4. Gateway -> Bot -->
+  <path d="M485,360 L485,420" fill="none" stroke="#f8fafc" stroke-width="6"/>
+  <path d="M485,360 L485,420" fill="none" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#ap)"/>
+  <!-- 5. Gateway -> customer -->
+  <path d="M810,155 L900,155" fill="none" stroke="#f8fafc" stroke-width="6"/>
+  <path d="M810,155 L900,155" fill="none" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#ap)"/>
+  <!-- 6. Gateway -> ebank -->
+  <path d="M810,128 L852,128 L852,80 L1420,80 L1420,110" fill="none" stroke="#f8fafc" stroke-width="6"/>
+  <path d="M810,128 L852,128 L852,80 L1420,80 L1420,110" fill="none" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#ap)"/>
+  <!-- 7. Gateway -> credit -->
+  <path d="M540,360 L540,390 L1060,390 L1060,400" fill="none" stroke="#f8fafc" stroke-width="6"/>
+  <path d="M540,360 L540,390 L1060,390 L1060,400" fill="none" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#ap)"/>
+  <!-- 8. Gateway -> notification -->
+  <path d="M810,285 L1256,285 L1256,520 L1300,520" fill="none" stroke="#f8fafc" stroke-width="6"/>
+  <path d="M810,285 L1256,285 L1256,520 L1300,520" fill="none" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#ap)"/>
+  <!-- 9. Gateway -> audit -->
+  <path d="M810,345 L1270,345 L1270,890 L1300,890" fill="none" stroke="#f8fafc" stroke-width="6"/>
+  <path d="M810,345 L1270,345 L1270,890 L1300,890" fill="none" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#ap)"/>
+  <!-- 10. Bot -> customer (MCP) -->
+  <path d="M810,460 L840,460 L840,200 L900,200" fill="none" stroke="#f8fafc" stroke-width="6"/>
+  <path d="M810,460 L840,460 L840,200 L900,200" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#ag)"/>
+  <!-- 11. Bot -> ebank (MCP) -->
+  <path d="M810,440 L884,440 L884,94 L1520,94 L1520,110" fill="none" stroke="#f8fafc" stroke-width="6"/>
+  <path d="M810,440 L884,440 L884,94 L1520,94 L1520,110" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#ag)"/>
+  <!-- 12. Bot -> credit (MCP) -->
+  <path d="M810,540 L900,540" fill="none" stroke="#f8fafc" stroke-width="6"/>
+  <path d="M810,540 L900,540" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#ag)"/>
+  <!-- 13. Bot -> LLM -->
+  <path d="M600,710 L600,750" fill="none" stroke="#f8fafc" stroke-width="6"/>
+  <path d="M600,710 L600,750" fill="none" stroke="#0d9488" stroke-width="2.2" marker-end="url(#at)"/>
+  <!-- 14. credit -> Kafka -->
+  <path d="M1070,630 L1070,730" fill="none" stroke="#f8fafc" stroke-width="6"/>
+  <path d="M1070,630 L1070,730" fill="none" stroke="#111827" stroke-width="2.6" marker-end="url(#ak)"/>
+  <!-- 15. Kafka -> notification -->
+  <path d="M1240,760 L1284,760 L1284,570 L1300,570" fill="none" stroke="#f8fafc" stroke-width="6"/>
+  <path d="M1240,760 L1284,760 L1284,570 L1300,570" fill="none" stroke="#111827" stroke-width="2.6" marker-end="url(#ak)"/>
+  <!-- 16. Kafka -> audit -->
+  <path d="M1240,830 L1300,830" fill="none" stroke="#f8fafc" stroke-width="6"/>
+  <path d="M1240,830 L1300,830" fill="none" stroke="#111827" stroke-width="2.6" marker-end="url(#ak)"/>
+  <!-- 17. ebank -> customer (Feign) -->
+  <path d="M1300,225 L1240,225" fill="none" stroke="#f8fafc" stroke-width="6"/>
+  <path d="M1300,225 L1240,225" fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#as)"/>
+  <!-- 18. JWKS credit -> Keycloak -->
+  <path d="M900,600 L876,600 L876,1075 L215,1075 L215,700" fill="none" stroke="#f8fafc" stroke-width="6"/>
+  <path d="M900,600 L876,600 L876,1075 L215,1075 L215,700" fill="none" stroke="#d97706" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#aj)"/>
+  <!-- 19. JWKS notification -> Keycloak -->
+  <path d="M1640,560 L1660,560 L1660,1075 L215,1075 L215,700" fill="none" stroke="#f8fafc" stroke-width="6"/>
+  <path d="M1640,560 L1660,560 L1660,1075 L215,1075 L215,700" fill="none" stroke="#d97706" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#aj)"/>
+  <!-- 20. JWKS audit -> Keycloak -->
+  <path d="M1470,910 L1470,1075 L215,1075 L215,700" fill="none" stroke="#f8fafc" stroke-width="6"/>
+  <path d="M1470,910 L1470,1075 L215,1075 L215,700" fill="none" stroke="#d97706" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#aj)"/>
 
-  <!-- Arrows -->
-  <defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#475569"/></marker></defs>
+  <!-- ===================== ETIQUETTES DE FLECHES ===================== -->
+  <text x="420" y="171" text-anchor="middle" font-size="10" fill="#7c3aed">REST + SSE</text>
+  <text x="420" y="433" text-anchor="middle" font-size="10" fill="#475569">HTTPS</text>
+  <text x="13" y="412" text-anchor="middle" font-size="11" fill="#d97706" transform="rotate(-90 13 412)">OIDC / PKCE</text>
+  <text x="855" y="531" text-anchor="middle" font-size="10" fill="#16a34a">MCP /mcp</text>
+  <text x="609" y="735" font-size="10" fill="#0d9488">ChatClient</text>
+  <text x="1080" y="672" font-size="11" fill="#111827">evenements Kafka</text>
+  <text x="1080" y="687" font-size="10" fill="#111827">(cle = reference)</text>
+  <text x="760" y="1094" text-anchor="middle" font-size="11.5" fill="#b45309">JWKS — validation des JWT (credit, notification, audit) aupres de Keycloak</text>
 
-  <!-- Angular -> Gateway -->
-  <line x1="280" y1="125" x2="340" y2="160" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <!-- ===================== BANDEAU EUREKA ===================== -->
+  <rect x="50" y="1130" width="1600" height="80" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="2" stroke-dasharray="8 5"/>
+  <text x="850" y="1156" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#334155">discovery-service (8761) — Eureka Server (Service Registry)</text>
+  <text x="850" y="1178" text-anchor="middle" font-size="12" fill="#334155">Les 7 services (gateway, customer, ebank, credit, notification, audit, bot) s'enregistrent aupres d'Eureka — badge « Eureka 8761 » sur chaque service.</text>
+  <text x="850" y="1196" text-anchor="middle" font-size="12" fill="#334155">ebank-service resout customer-service par son nom via Eureka (OpenFeign). Le gateway et les clients MCP utilisent des URL directes localhost.</text>
 
-  <!-- Angular -> Keycloak (OIDC) -->
-  <polyline points="40,140 20,140 20,395 40,395" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/>
-  <text x="14" y="270" text-anchor="middle" font-size="11" fill="#475569" transform="rotate(-90 14 270)">OIDC / PKCE</text>
+  <!-- ===================== LEGENDE ===================== -->
+  <rect x="50" y="1230" width="1600" height="130" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="76" y="1254" font-size="14" font-weight="bold" fill="#0f172a">Legende</text>
 
-  <!-- Telegram Bot -> credit-service (MCP direct) -->
-  <polyline points="280,235 310,235 310,62 700,62 700,70" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a)"/>
-  <text x="505" y="57" text-anchor="middle" font-size="11" fill="#475569">MCP (HTTP streamable) /mcp</text>
+  <line x1="80" y1="1280" x2="126" y2="1280" stroke="#7c3aed" stroke-width="2.4" marker-end="url(#ap)"/>
+  <text x="140" y="1284" font-size="12" fill="#334155">HTTP / REST via gateway-service (une fleche par route)</text>
+  <line x1="80" y1="1306" x2="126" y2="1306" stroke="#111827" stroke-width="2.6" marker-end="url(#ak)"/>
+  <text x="140" y="1310" font-size="12" fill="#334155">Evenement Kafka (topic credit-request-events)</text>
+  <line x1="80" y1="1332" x2="126" y2="1332" stroke="#16a34a" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#ag)"/>
+  <text x="140" y="1336" font-size="12" fill="#334155">MCP streamable HTTP (outils exposes par /mcp)</text>
 
-  <!-- Gateway -> credit-service -->
-  <line x1="550" y1="160" x2="640" y2="140" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
-
-  <!-- Gateway -> notification-service -->
-  <polyline points="430,240 430,405 945,405 945,345 990,345" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#a)"/>
-  <text x="505" y="420" text-anchor="middle" font-size="11" fill="#475569">Routage /notifications (Angular)</text>
-
-  <!-- Gateway -> audit-service -->
-  <polyline points="550,225 600,225 600,580 1010,580 1010,550" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
-  <text x="870" y="574" text-anchor="middle" font-size="11" fill="#475569">Routage /audit (conseiller)</text>
-
-  <!-- credit-service -> Kafka -->
-  <line x1="775" y1="210" x2="775" y2="290" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
-  <text x="787" y="255" font-size="11" fill="#475569">evenements</text>
-
-  <!-- Kafka -> notification-service -->
-  <line x1="910" y1="330" x2="990" y2="330" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
-
-  <!-- Kafka -> audit-service -->
-  <polyline points="800,390 800,425 955,425 955,500 990,500" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
-
-  <!-- Validation JWT (JWKS) vers Keycloak -->
-  <polyline points="160,470 160,600 620,600 620,100 640,100" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/>
-  <polyline points="160,470 160,600 1160,600 1160,550" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/>
-  <polyline points="160,470 160,600 1260,600 1260,340 1230,340" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/>
-  <text x="890" y="618" text-anchor="middle" font-size="11" fill="#475569">Validation JWT (JWKS) des services credit, notification et audit aupres de Keycloak</text>
-
-  <!-- Legende -->
-  <text x="660" y="660" text-anchor="middle" font-size="13" fill="#334155">Flux credit : Angular ou Telegram (MCP + identite verifiee) -&gt; credit-service -&gt; sauvegarde H2 -&gt; evenement Kafka.</text>
-  <text x="660" y="684" text-anchor="middle" font-size="13" fill="#334155">Decision conseiller -&gt; sauvegarde -&gt; evenement DECIDED -&gt; notification-service (vue client) et audit-service (journal).</text>
-  <text x="660" y="708" text-anchor="middle" font-size="13" fill="#334155">Le bot Telegram ne laisse jamais le LLM appeler les outils credit. Aucune demande sans confirmation OUI.</text>
-  <text x="660" y="732" text-anchor="middle" font-size="13" fill="#334155">Le bot Telegram utilise aussi MCP vers customer-service et ebank-service ; le gateway route aussi /customers et /accounts.</text>
+  <line x1="650" y1="1280" x2="696" y2="1280" stroke="#d97706" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#aj)"/>
+  <text x="710" y="1284" font-size="12" fill="#334155">OIDC / PKCE (Angular → Keycloak) et JWKS (services → Keycloak)</text>
+  <line x1="650" y1="1306" x2="696" y2="1306" stroke="#475569" stroke-width="2.4" marker-end="url(#as)"/>
+  <text x="710" y="1310" font-size="12" fill="#334155">OpenFeign via Eureka + Resilience4j · Telegram / Discord → bot</text>
+  <line x1="1120" y1="1332" x2="1166" y2="1332" stroke="#0d9488" stroke-width="2.4" marker-end="url(#at)"/>
+  <text x="1180" y="1336" font-size="12" fill="#334155">Spring AI ChatClient (ebank-bot → LLM)</text>
 </svg>
